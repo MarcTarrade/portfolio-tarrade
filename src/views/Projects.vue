@@ -1040,7 +1040,7 @@ export default {
     .step-title {
         margin-top: 0.8rem;
         margin-bottom: 0.6rem;
-        color: var(--secondary-color);
+        color: var(--tertiary-color);
     }
     .modal p {
         text-align: justify;
