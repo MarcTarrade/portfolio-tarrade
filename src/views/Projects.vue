@@ -30,38 +30,39 @@ export default {
                 title: `Cloud Active Defense`,
                 image: `SunDEW_logo.png`,
                 date: `2024-2026`,
-                presentation: `Cloud Active Defense est une application de cybersécurité open source qui permet de déployer des leurres au sein d’applications cloud clientes afin de les protéger.
-                    Ces leurres ont pour objectif de tromper les pirates informatiques qui tenteraient de compromettre l’application.<br><br>
-                    Lorsqu’un pirate tente d’exploiter un leurre, il est détecté et une alerte est générée, ce qui permet de bloquer l’attaquant (liste noire) afin d’empêcher toute récidive.
-                    La configuration de ces leurres est entièrement personnalisable par l’utilisateur via une interface web.
-                    Il est ainsi possible de définir le leurre à injecter, la manière de détecter une activité suspecte et la réaction à adopter en cas d’attaque.<br><br>
-                    Pour ce projet j'ai donc rejoint l'équipe de recherche de SAP, security research, qui sont orienté sur la recherche et le développement de solution de cybersécurité pour le groupe. 
-                    Cette équipe est composé elle-même de plusieurs sous équipes avec chacune un projet de recherche différent dans le domaine de la cybersécurité. 
-                    J'ai donc intégré l'équipe SunDEW qui est orienté sur la recherche et le développement de solution de cybersécurité basée sur la tromperie (deception).
-                    <i>(SunDEW est d'aussi le nom d'une plante qui attire les insectes avec son nectar, mais qui est en réalité un piège pour les capturer, d'où le nom de l'équipe).</i>
-                    Cloud Active Defense a été réalisé pendant 2 ans dans le cadre de mon alternance chez SAP, pendant mon mastère en ingénierie logicielle à l’ISCOD.
+                presentation: `Cloud Active Defense est un outil open source de cyber deception qui permet de déployer des leurres (de type honeytokens) directement au sein d'applications cloud afin de les protéger. 
+                Plutôt que de se limiter à une défense périmétrique ou réactive, il piège l'attaquant en lui présentant de fausses ressources qui paraissent exploitables.<br><br>
+                Le principe repose sur trois étapes :<br>
+                - <b>Injection</b> : un leurre est inséré dans l'application cliente.<br>
+                - <b>Détection</b> : toute interaction avec ce leurre est par nature suspecte, ce qui  limite fortement les faux positifs, puisqu'un utilisateur légitime n'a aucune raison d'y toucher.<br>
+                - <b>Réponse</b> : une alerte est générée et l'attaquant peut être bloqué automatiquement (liste noire) pour empêcher toute récidive.<br><br>
+                Chacune de ces étapes est entièrement configurable via une interface web : le leurre à injecter, la règle de détection de l'activité suspecte et la réaction à adopter en cas d'attaque. 
+                L'API sous-jacente permet également à des utilisateurs plus avancés d'intégrer l'outil dans leur environnement existant.<br><br>
+                Ce projet a été mené au sein de SAP Security Research, l'équipe de recherche cybersécurité du groupe, et plus précisément dans l'équipe SunDEW, spécialisée dans les solutions fondées sur la tromperie. 
+                Son nom fait référence au droséra (sundew), une plante qui attire les insectes avec son nectar avant de les capturer, à l'image d'un leurre. 
+                Cloud Active Defense a été développé pendant deux ans, dans le cadre de mon alternance chez SAP et de mon mastère en ingénierie logicielle à l'ISCOD.
                 `,
                 objectives: `Dans un contexte où la cybersécurité devient de plus en plus critique et également automatisée avec l'Intelligence Artificielle, l'équipe de SunDEW a eu l'idée de développer une solution de cybersécurité basée sur la tromperie.
-                    L'idée de protéger par la tromperie est de créer des leurres qu'un utilisateur lambda ne pourrait pas détecter, mais qui sont suffisamment crédibles pour tromper un attaquant en simulant des failles très basique mais encore très rependues aujourd'hui.
+                    L'idée de protéger par la tromperie est de créer des leurres qu'un utilisateur lambda ne pourrait pas détecter, mais qui sont suffisamment crédibles pour tromper un attaquant en simulant des failles très basiques mais encore très repandue aujourd'hui.
                     Ainsi, lorsqu'un attaquant tente d'exploiter un leurre, nous sommes quasiment certains qu'il s'agit d'une attaque et non d'un utilisateur légitime.
                     Cloud Active Defense permet de protéger des applications existantes sans nécessiter de modification de leur code.
-                    L’objectif est donc de sécuriser ces applications grâce à des leurres qui simulent des vulnérabilités (sans n'avoir aucune réel effet) et attirent les attaquants à pirater une application en passant par ces leurres afin de:<br>
+                    L’objectif est donc de sécuriser ces applications grâce à des leurres qui simulent des vulnérabilités (sans n'avoir aucun réel effet) et attirent les attaquants à pirater une application en passant par ces leurres afin de:<br>
                     - Détecter leurs tentatives, <br>
                     - Les identifier, <br>
                     - Créer une alerte pour l'administrateur de l'application et d'une équipe de sécurité, <br>
                     - Et éventuellement de les bloquer instantanément (liste noire).<br><br>
 
-                    Le second objectif s’agit aussi de fournir aux utilisateurs une solution de sécurité efficace et facile à configurer pour n'importe qui même quelqu'un qui n'a pas de connaissances techniques en cybersécurité et tout en minimisant les risques pour l’application protégée sans créer de dérives ou de réelles vulnérabilités.
-                    La solution doit aussi simplifier au maximum le déploiement et la maintenance dans le cloud, sans intervention de l’utilisateur grâce à l'automatisation de nombreuses tâches.
+                    Pour le second objectif, il s’agit aussi de fournir aux utilisateurs une solution de sécurité efficace et facile à configurer pour n'importe qui même quelqu'un qui n'a pas de connaissances techniques en cybersécurité et tout en minimisant les risques pour l’application protégée sans créer de dérives ou de réelles vulnérabilités.
+                    La solution doit aussi simplifier au maximum le déploiement et la maintenance dans le cloud, sans intervention de l’utilisateur grâce à l'automatisation de nombreuses tâches.<br><br>
                     
-                    Le dernier objectif est d'au-delà de bloquer les attaquants, de pouvoir les piéger dans un clone factice de la réelle application et d'étudier leurs comportements afin de mieux comprendre leurs méthodes et d'ensuite renforcer la sécurité des applications cloud grâce au données collectées.`,
+                    Le dernier objectif est, d'au-delà de bloquer les attaquants, de pouvoir les piéger dans un clone factice de la réelle application et d'étudier leurs comportements afin de mieux comprendre leurs méthodes et d'ensuite renforcer la sécurité des applications cloud grâce aux données collectées.`,
                 challenges: `
                     L’enjeu principal du projet est de protéger des applications, principalement web, hébergées dans le cloud, des attaques possibles grâce à notre système d'injection de leurres pour empêcher les attaquants de compromettre l’application .
                     Un autre enjeu est de permettre aux utilisateurs de configurer et déployer facilement Cloud Active Defense sans modifier leur code existant pour plus de facilité.
-                    Il faut également créer une interface intuitive permettant à une personne non technique de configurer les leurres, la détection de potentiels attaques, la gestion des alertes et la réponse aux attaques.<br><br>
+                    Il faut également créer une interface intuitive permettant à une personne non technique de configurer les leurres, la détection de potentielles attaques, la gestion des alertes et la réponse aux attaques.<br><br>
                     
-                    Le risque majeur ici, est de compromettre la sécurité ou la stabilité de l’application protégée, en effet l'injection des leurres peut potentiellement créer de nouvelles failles, ce qui pourrait permettre à un attaquant d'exploiter ces failles. 
-                    Aussi le risque que le système d'injection de leurre créer une certaine latence dans l'application protégée (dépendamment également du nombre de leurre à injecter) est important, cela pourrait impacter l'expérience utilisateur.`,
+                    Le risque majeur ici, est de compromettre la sécurité ou la stabilité de l’application protégée, en effet l'injection des leurres peut potentiellement créer de nouvelles failles, ce qui pourrait permettre à un attaquant de les exploiter. 
+                    Aussi le risque que le système d'injection de leurre créer une certaine latence dans l'application protégée (dépendant également du nombre de leurres à injecter) est important, cela pourrait impacter l'expérience utilisateur.`,
                 steps: [
                 {
                     title: "Optimisation du prototype d'injection de leurres",
@@ -71,8 +72,9 @@ export default {
   
                 {
                     title: "Ajout d’un pipeline FluentD de récupération d’alerte",
-                    description:`Maintenant que le prototype était fonctionnel, il fallait mettre en place un pipeline de récupération des alertes générées par la partie détection.
-                    Pour l'instant les alertes générées par le proxy d’injection de leurres étaient simplement affichées dans la console, ce qui n’était pas exploitable pour un usage réel.<br><br>
+                    description:`Une fois que le prototype était fonctionnel, il fallait mettre en place un pipeline de récupération des alertes générées par la partie détection.
+                    Pour l'instant les alertes générées par le proxy d'injection de leurres étaient simplement affichées dans la console, ce qui n’était pas exploitable pour un usage réel.<br><br>
+
                     Pour cela, j'ai mis en place un pipeline grâce à l'outil open-source FluentD qui permet de récupérer des logs d'un point A et de les envoyer vers un point B.
                     Dans ce cas précis, le point A est le proxy d'injection de leurres et le point B est un service de gestion des alertes (Loki). 
                     J'ai donc également configurer l'installation de Loki en plus de la pipeline pour créer un point d'entrée ou sont envoyées les alertes.
@@ -98,12 +100,14 @@ export default {
                 },
                 {
                     title: "Développement de l'API Node pour le controlpanel",
-                    description:`Le premier pas vers la développement du controlpanel a été le développement de l'API avec NodeJS et le framework Express. 
+                    description:`Le premier pas vers le développement du controlpanel a été le développement de l'API avec NodeJS et le framework Express. 
                     Cette API sera le point d'entrée pour configurer et stocker les informations de configuration du proxy d’injection de leurres, pour récupérer les alertes générées et pour que le proxy d'injection de leurres puisse récupérer la configuration définie par l'utilisateur.<br><br>
-                    Le but de l'API est non seulement d'être utilisé par notre interface utilisateur, mais aussi de permettre à des utilisateurs plus expérimentés en développement souhaitant intégrer l'application dans leur environnement existant.
+
+                    Le but de l'API est non seulement d'être utilisé par notre interface utilisateur, mais aussi de permettre à des utilisateurs plus expérimentés, en développement, souhaitant intégrer l'application dans leur environnement existant.
                     En parallèle du développement de l'API, j'ai également configuré un serveur de base de données PostgreSQL auquel l'API pourra se connecter pour stocker toutes les informations nécessaires.<br><br>
-                    Suite à la conception de l'API, j'ai été amené à documenter l'API avec Swagger afin de permettre aux utilisateurs de comprendre comment utiliser l'API et de faciliter son intégration dans d'autres applications.<br>
-                    Pour l'instant cette API n'a pas de système d'authentification, mais il est prévu d'ajouter un système d'authentification et d'autorisation pour sécuriser l'accès aux différentes routes avec plusieurs rôles et permissions en fonction des actions que l'utilisateur souhaite effectuer.
+
+                    Suite à la conception de l'API, j'ai été amené à la documenter avec Swagger afin de permettre aux utilisateurs de comprendre comment l'utiliser l'API et de faciliter son intégration dans d'autres applications.<br>
+                    Pour l'instant cette API n'a pas de système d'authentification, mais il est prévu d'en ajouter un ainsi qu'un système d'autorisation pour sécuriser l'accès aux différentes routes avec plusieurs rôles et permissions en fonction des actions que l'utilisateur souhaite effectuer.
                     `,
                 },
                 {
@@ -119,15 +123,15 @@ export default {
                     title: "Conteneurisation de l'application",
                     description:`Pour faciliter le déploiement de l'application, j'ai conteneurisé l'ensemble des services avec Docker.
                     Cette approche permet de simplifier le déploiement de l'application, de garantir sa portabilité et de faciliter son maintien.<br><br>
-                    J'ai également crée un docker-compose pour faciliter le lancement de l'application en local, ce qui permet aux utilisateurs de tester l'application sans avoir à installer et configurer chaque service individuellement.
+                    J'ai également créé un docker-compose pour faciliter le lancement de l'application en local, ce qui permet aux utilisateurs de tester l'application sans avoir à installer et configurer chaque service individuellement.
                     Tout est donc pré-configuré pour que l'utilisateur n'ait qu'à lancer un seul fichier docker-compose pour lancer l'application complète.
                     `,
                 },
                 {
                     title: "Publication du projet sur GitHub en open-source",
                     description:`
-                    Une fois une premier version fonctionnelle du projet, nous avons décidé de publier le projet sur GitHub en open-source afin de permettre à d'autres développeurs et chercheurs en cybersécurité de contribuer au projet, de l'utiliser et de l'améliorer.
-                    Etant donné que le projet fait partie de l'équipe de recherche et développement de SAP, le dépôt est public et fait également partie de l'organisation GitHub de SAP, ce qui permet pour le projet d'avoir plus de visibilité et de crédibilité.<br><br>
+                    Une fois une première version fonctionnelle du projet, nous avons décidé de publier le projet sur GitHub en open-source afin de permettre à d'autres développeurs et chercheurs en cybersécurité de contribuer au projet, de l'utiliser et de l'améliorer.
+                    Étant donné que le projet fait partie de l'équipe de recherche et développement de SAP, le dépôt est public et fait également partie de l'organisation GitHub de SAP, ce qui permet pour le projet d'avoir plus de visibilité et de crédibilité.<br><br>
                     Suite à la publication du projet, nous avons également commencé à recevoir des retours d'utilisateurs, ce qui nous a permis d'améliorer le projet en appliquant certaines idées de la communauté et de corriger certains bugs.
                     `,
                 },
@@ -135,7 +139,7 @@ export default {
                     title: "Conception de tests unitaires",
                     description:`
                     Pour garantir la qualité du code et la stabilité du proxy d'injection de leurres, nous avons mis en place des tests unitaires.
-                    Ces tests permettent de vérifier, avec des configurations prédéfinies dans les test, que toutes les fonctionnalités du proxy d'injection de leurres fonctionnent correctement et que les modifications apportées au code n'ont pas introduit de régressions.
+                    Ces tests permettent de vérifier, avec des configurations prédéfinies dans les tests, que toutes les fonctionnalités du proxy d'injection de leurres fonctionnent correctement et que les modifications apportées au code n'ont pas introduit de régressions.
                     Les différentes fonctionnalités sont:<br>
                     - L'injection de leurres dans un cookie, header ou dans le corps de la requête, <br>
                     - La détection d'une attaque sur un leurre, <br>
@@ -160,7 +164,7 @@ export default {
                 {
                     title: "Déploiement de l'application dans le cloud",
                     description:`
-                    Maintenant que toute le projet est fonctionnel et préparé pour être mis en production, nous avons décidé de déployer l'application dans le cloud pour permettre aux utilisateurs de tester l'application sans avoir à la déployer eux-mêmes.
+                    Maintenant que tout le projet est fonctionnel et préparé pour être mis en production, nous avons décidé de déployer l'application dans le cloud pour permettre aux utilisateurs de tester l'application sans avoir à la déployer eux-mêmes.
                     Nous avons choisi de déployer l'application sur SAP BTP, une plateforme cloud de SAP qui permet de déployer des applications conteneurisées et de gérer leur cycle de vie.
                     Le choix de SAP BTP est assez logique puisqu'il s'agit d'un produit SAP, en décidant de déployer notre application sur cette plateforme permet aussi de promouvoir la plateforme.<br><br>
                     Le déploiement de l'application dans le cloud a été réalisé en utilisant Helm, un outil de gestion de packages pour Kubernetes qui permet de simplifier le déploiement et la gestion des applications conteneurisées.`
@@ -173,7 +177,7 @@ export default {
                     L'authentification est donc obligatoire pour accéder au controlpanel, que ce soit coté interface utilisateur ou coté API et les utilisateurs devront créer un compte pour y accéder (seulement localement).<br><br>
                     Nous avons aussi remarqué qu'aucune solution d'authentification n'avait encore été mise en place pour le proxy d'injection de leurres.
                     Cela représente un risque de sécurité important, car n'importe qui pourrait accéder au proxy et modifier sa configuration ou récupérer les alertes générées.
-                    C'est pourquoi une clé d'API peut être soit générée par l'utilisateur dans le controlpanel, soit définie manuellement dans le fichier de configuration du proxy d'injection de leurres.
+                    C'est pourquoi une clé d'API peut-être soit générée par l'utilisateur dans le controlpanel, soit définie manuellement dans le fichier de configuration du proxy d'injection de leurres.
                     `
                 },
                 {
@@ -183,9 +187,9 @@ export default {
                     J'ai donc pu trouver une solution assez simple et efficace avec le moindre risque concernant la sécurité du cloud du client, qui consiste à générer un script qui va lui-même générer un accès temporaire au cloud du client pour déployer le proxy d’injection de leurres dans son cloud.
                     Tout ceci fonctionne grâce à un nouveau service que j'ai développé, le deployment manager.<br><br>
                     Le deployment manager s'occupera donc de toute la partie installation et gestion du proxy d’injection de leurres dans le cloud du client automatiquement, en utilisant les informations de configuration définies par l'utilisateur dans le controlpanel.
-                    En effet le controlpanel communiquera directement avec le deployment manager pour lui fournir les informations nécessaires au déploiement du proxy d’injection de leurres dans le cloud du client.<br><br>
+                    En effet, le controlpanel communiquera directement avec le deployment manager pour lui fournir les informations nécessaires au déploiement du proxy d’injection de leurres dans le cloud du client.<br><br>
                     Le but est que l'utilisateur n'ait qu'à cliquer sur un bouton pour tout déployer dans son cloud, sans avoir à se soucier de quoi que ce soit.
-                    Une interface dans le controlpanel permettra à l'utilisateur de suivre l'état du déploiement et de savoir si tout s'est bien passé, si une erreur est survenue et quels applications sont protégés ou ont besoin d'être protégés.
+                    Une interface dans le controlpanel permettra à l'utilisateur de suivre l'état du déploiement et de savoir si tout s'est bien passé, si une erreur est survenue et quelles applications sont protégées ou ont besoin d'être protégés.
                     `,
                 },
                 {
@@ -204,20 +208,20 @@ export default {
                 {
                     title: "Réalisation d’un prototype de clone de l’application protégée",
                     description:`Une des dernières étapes du projet a été la réalisation d’un prototype permettant de cloner une application cliente afin d’y piéger les attaquants et d'étudier leurs comportements.
-                    L’objectif est de pouvoir créer un clone crédible de l’application protégée, où un attaquant sera pris au piège lorsqu'il déclenchera un des leurres présent dans l'application protégée sans qu'il ne s'en rende compte.
+                    L’objectif est de pouvoir créer un clone crédible de l’application protégée, où un attaquant sera pris au piège lorsqu'il déclenchera un des leurres présents dans l'application protégée sans qu'il ne s'en rende compte.
                     J'ai exploré plusieurs pistes pour réaliser ce prototype, notamment en créant des scripts qui permettent de copier les pages d'une application web ou encore en utilisant l'Intelligence Artificielle.<br><br>
                     Ma première approche a été de créer un script qui permet de copier les pages d'une application web et de les stocker dans un dossier, puis de les servir via un serveur web.
                     Cette approche a permis de créer un clone fonctionnel de l'application protégée, mais elle n'était pas très crédible car les données étaient statiques et ne reflétaient pas la réalité de l'application protégée.
-                    Également le clone n'était pas toujours complet, certaines pages étaient manquantes et le script été aussi très difficile à adapté aux différents contextes.<br><br>
+                    Également le clone n'était pas toujours complet, certaines pages étaient manquantes et le script été aussi très difficile à adapter aux différents contextes.<br><br>
                     Ma seconde approche a été d'utiliser l'Intelligence Artificielle pour générer un clone crédible de l'application protégée.
-                    De cette manière, l'Intelligence Artificielle peut plus facilement s'adapter aux différents contexte au contraire du script.
+                    De cette manière, l'Intelligence Artificielle peut plus facilement s'adapter aux différents contextes au contraire du script.
                     Aussi l'Intelligence Artificielle générait moins de page manquante ce qui nous a permis d'avoir un clone bien plus complet.<br><br>
                     Aujourd'hui cette étape de création d'un clone n'est pas encore finalisée, mais un premier prototype est fonctionnel et permet de créer un clone d'une application.`,
                 
                 }],
                 actors: `
                 Ce projet s’est déroulé en contexte réel d’entreprise, au sein de l'équipe de recherche et développement de SAP, security research.
-                Notre équipe pour ce projet était composés de moi-même, en tant que développeur logiciel, et de mon tuteur d'alternance, expert en cybersécurité chez SAP.
+                Notre équipe pour ce projet était composée de moi-même, en tant que développeur logiciel, et de mon tuteur d'alternance, expert en cybersécurité chez SAP.
                 Pour ce projet, j'ai participé à toutes les étapes du projet, de la création de l'architecture au déploiement dans le cloud, en passant par la création de la maquette, le développement du controlpanel, la configuration du déploiement, etc...<br><br>
                 La plupart des étapes du projet ont été réalisées en collaboration avec mon tuteur d'alternance, qui m'a guidé et conseillé tout au long du projet à travers des réunions hebdomadaires pour se synchroniser sur l'avancée du projet.<br><br>
                 J'ai également travaillé en étroite collaboration avec l'équipe de SAP BTP pour configurer notre projet en tant que module communautaire et également pour déployer notre projet dans SAP BTP comme module communautaire accessible à tous.
@@ -287,9 +291,9 @@ export default {
                 image: `portfolio_screen.jpg`,
                 date: `2026`,
                 presentation: `
-                Mon portfolio est une application web développée avec Vue.js, le but ici est d'avoir une site vitrine permettant de présenter mon profil de développeur, ainsi que mes compétences acquises pendants mes expériences, mes différentes réalisations, mes formations tout comme mon parcours professionnel.
+                Mon portfolio est une application web développée avec Vue.js, le but ici est d'avoir un site vitrine permettant de présenter mon profil de développeur, ainsi que mes compétences acquises pendant mes expériences, mes différentes réalisations, mes formations tout comme mon parcours professionnel.
                 Ce portfolio a été conçu comme un support de présentation à la fois personnel et technique, permettant de mettre en avant mon évolution en tant que développeur pendant mon parcours, mes acquis et les projets sur lesquels j’ai travaillé.<br><br>
-                Au delà de la présentation de mon profil, le portfolio a également pour objectif de démontrer mes compétences techniques en développement web, notamment avec Vue.js, ainsi que ma capacité à concevoir une interface utilisateur cohérente et agréable à parcourir.
+                Au-delà de la présentation de mon profil, le portfolio a également pour objectif de démontrer mes compétences techniques en développement web, notamment avec Vue.js, ainsi que ma capacité à concevoir une interface utilisateur cohérente et agréable à parcourir.
                 `,
                 objectives: `
                 Dans le cadre de mon mastère en ingénierie logicielle à l’ISCOD, j’ai développé ce portfolio pour créer un espace de présentation adapté à un usage professionnel.
@@ -312,7 +316,7 @@ export default {
                     Pour ce portfolio, j'ai eu des consignes bien précises de la part de l’ISCOD concernant la structure du site et les différentes sections à intégrer.
                     J'ai donc commencé par définir l’arborescence des pages et la structure globale du site, en réfléchissant à la manière de présenter les informations de façon claire et cohérente.<br><br>
                     Mon portfolio sera donc organisé en plusieurs sections: <br>
-                    - Une page d’accueil avec un courte phrase d'accroche et 2 boutons call-to-action vers mes compétences et réalisations, <br>
+                    - Une page d’accueil avec une courte phrase d'accroche et 2 boutons call-to-action vers mes compétences et réalisations, <br>
                     - Une page de présentation de mon profil, <br>
                     - Une page présentant mon parcours professionnel et mes expériences, <br>
                     - Une page présentant mes compétences techniques et non techniques, <br>
@@ -322,7 +326,7 @@ export default {
                 {
                     title:"Définition du design et de l’identité visuelle du portfolio", 
                     description:`
-                    Pour créer un portfolio professionnel et attractif, j'ai défini un design cohérent et une identité visuelle qui reflète mon style personnel et ma manière de travailler. J'ai choisi une palette de couleurs harmonieuse, des typographies claires et des éléments graphiques qui renforcent l'identité de mon travail.
+                    Pour créer un portfolio professionnel et attractif, j'ai défini un design cohérent et une identité visuelle qui reflète mon style personnel et ma manière de travailler. J'ai choisi une palette de couleurs harmonieuses, des typographies claires et des éléments graphiques qui renforcent l'identité de mon travail.
                     J'ai également réfléchi à la manière de présenter les informations de façon visuelle, en utilisant des icônes, des images et des animations pour rendre la navigation plus agréable et intuitive.<br><br>
                     Pour ce faire j'ai utilisé des outils de design comme Figma pour créer des maquettes et des prototypes, afin de visualiser l'apparence du site avant de passer au développement.
                     Cela me permet d'avoir une vision claire de l'interface et de l'expérience utilisateur, tout en facilitant les ajustements et les améliorations avant le développement final.`,
@@ -331,15 +335,15 @@ export default {
                     title:"Apprentissage de Vue.js ", 
                     description:`
                     Pour développer mon portfolio, j'ai choisi d'utiliser Vue.js, un framework JavaScript moderne et performant qui permet de créer des interfaces utilisateur réactives et dynamiques.
-                    Mon but avec ce projet était également de me former sur ce framework pour pouvoir l'utiliser dans mes futurs projets professionnels.<br><br>
+                    Mon but avec ce projet était également de me former sur ce framework pour pouvoir l'utiliser dans mes projets professionnels.<br><br>
                     Ne maîtrisant pas encore Vue.js, j'ai commencé par me former sur ce framework pour pouvoir développer mon portfolio de manière efficace et professionnelle.
-                    J'ai donc suivi des tutoriels, lu la documentation officielle proposé par Vue.js ce qui m'a permis de bien comprendre les concepts et les fonctionnalités du framework.
+                    J'ai donc suivi des tutoriels, lu la documentation officielle proposée par Vue.js ce qui m'a permis de bien comprendre les concepts et les fonctionnalités du framework.
                     `,
                 },
                 {
                     title:"Rédaction du contenu sur mes compétences, mes projets et mon parcours", 
                     description:`
-                    Avant de commencer le développement du portfolio, j'ai voulais rédiger le contenu de chaque section, en mettant l'accent sur mes compétences techniques et non techniques, mes expériences professionnelles et mes projets réalisés.
+                    Avant de commencer le développement du portfolio, j'ai voulu rédiger le contenu de chaque section, en mettant l'accent sur mes compétences techniques et non techniques, mes expériences professionnelles et mes projets réalisés.
                     J'ai donc pris le temps de réfléchir à la manière de présenter mes compétences et mes expériences de façon claire et concise, tout en mettant en avant les points forts de mon profil.<br><br>
                     Pour cela, j'ai suivi les consignes de l’ISCOD concernant le contenu à présenter et les différentes notions à intégrer pour organiser le contenu de manière cohérente et lisible.
                     J'ai aussi fait attention à relier mes projets et réalisations aux compétences que j'ai pu acquérir afin de montrer la cohérence de mes acquis.<br><br>
@@ -360,7 +364,7 @@ export default {
                     description:`
                     Pour faciliter le déploiement du portfolio et garantir que les modifications apportées au code soient automatiquement publiées en ligne, j'ai mis en place une pipeline de déploiement continu avec GitHub Actions et GitHub Pages.
                     Cette pipeline permet de déployer automatiquement le portfolio à chaque fois que je pousse une modification sur le dépôt GitHub, ce qui me permet de gagner du temps et d'assurer que le site est toujours à jour avec les dernières modifications.<br><br>
-                    J'ai également décider d'utiliser GitHub Pages pour héberger le projet en ligne, qui est un moyen gratuit est fiable d'héberger un site vitrine tel qu'un portfolio.`,
+                    J'ai également décidé d'utiliser GitHub Pages pour héberger le projet en ligne, qui est un moyen gratuit est fiable d'héberger un site vitrine tel qu'un portfolio.`,
                 }
                 ],
                 actors: `
@@ -403,7 +407,7 @@ export default {
                 presentation: `
                 Le DataHub est une application web métier interne développée pour aider Ciffreo Bona à gérer et consulter l’ensemble de ses produits de manière organisée, cohérente et exploitable au quotidien. 
                 L'application permet de référencer les produits de la marque avec toutes les informations du produit, de les classer dans des groupes et sous-groupes, et de faciliter leur consultation par les équipes internes.
-                Elle permettait également d'envoyer des grosses quantités de données via des fichier CSV à traiter par l'application, et aussi d'exporter des données produits dans des fichiers CSV pour les partager avec d'autres services de l'entreprise.<br><br>
+                Elle permettait également d'envoyer des grosses quantités de données via des fichiers CSV à traiter par l'application, et aussi d'exporter des données produits dans des fichiers CSV pour les partager avec d'autres services de l'entreprise.<br><br>
                 Ce projet a été réalisé dans pendant mon CDI en tant que développeur Fullstack chez NextSourcia, dans le cadre d’une mission pour Ciffreo Bona.
                 En effet NextSourcia est une société de services spécialisée dans le développement d’applications web, qui accompagne ses clients dans la conception, le développement et la maintenance de leurs applications.
                 Dans ce cas précis, j'ai été en charge de l'amélioration d'une application existante, le DataHub, qui avait été développée par eux-mêmes mais qui nécessitait des évolutions pour répondre aux besoins métier de Ciffreo Bona actuel.
@@ -427,7 +431,7 @@ export default {
                 {
                     title:"Familiarisation avec l’application existante et apprentissage des technologies utilisées", 
                     description:`
-                    L'une des première étapes a été de me familiariser avec l’application existante, de comprendre son fonctionnement, son architecture et les technologies utilisées.
+                    L'une des premières étapes a été de me familiariser avec l’application existante, de comprendre son fonctionnement, son architecture et les technologies utilisées.
                     L'application était développée avec Angular pour le front-end et Node.js pour le back-end, ce qui m'a permis de me former sur ces technologies et de mieux comprendre leur fonctionnement.
                     Ayant déjà des bases en JavaScript, j'ai pu rapidement m'adapter à Angular et Node.js, mais il a fallu un certain temps pour comprendre les spécificités de l'application et son architecture.
                     Grâce à l'aide de l'équipe de développement et à la documentation existante, j'ai pu rapidement comprendre le fonctionnement de l'application et identifier les points à améliorer.
@@ -440,7 +444,7 @@ export default {
                     Jusqu'à présent, les produits étaient classés uniquement par catégorie, ce qui rendait la consultation des produits moins pratique et moins intuitive, en particulier avec la quantité de produits disponibles.
                     J'ai donc développé une fonctionnalité permettant de créer des sous-catégories de produits, de les associer à des catégories existantes et de les afficher dans l'interface utilisateur.<br><br>
                     Le DataHub disposait également d'une arborescence de catégories pour mieux visualiser les différentes catégorie et famille de produit, j'ai donc intégré les sous-catégories dans cette arborescence pour permettre une navigation plus fluide et plus intuitive.
-                    Aussi il fallait répercuter l'ajout des sous-catégories dans l'importation de produits via fichier CSV, en mettant à jour les scripts d'importation pour inclure les nouvelles sous-catégories.<br><br>
+                    Aussi, il fallait répercuter l'ajout des sous-catégories dans l'importation de produits via fichier CSV, en mettant à jour les scripts d'importation pour inclure les nouvelles sous-catégories.<br><br>
                     Enfin j'ai également ajouté la possibilité de filtrer les produits par sous-catégorie, ce qui permet aux utilisateurs de trouver plus facilement les produits qu'ils recherchent.
                     `,
                 },
@@ -456,7 +460,7 @@ export default {
                     title:"Récupération de données produits via une API externe", 
                     description:`
                     L'une des demandes de Ciffreo Bona était de pouvoir récupérer automatiquement les données de certains produits depuis une API externe, afin de faciliter la mise à jour des informations produits dans l'application.
-                    De ce fait certaines données produits n'avaient plus besoin de être saisies manuellement par les utilisateurs du DataHub, ce qui réduisait leur charge de travail.
+                    De ce fait certaines données produits n'avaient plus besoin d'être saisies manuellement par les utilisateurs du DataHub, ce qui réduisait leur charge de travail.
                     `,
                 },
                 {
@@ -471,8 +475,8 @@ export default {
                 ],
                 actors: `
                 Ce projet s’est déroulé en contexte réel d’entreprise, au sein de l'équipe de développement de NextSourcia.
-                Notre équipe pour ce projet était composés de moi-même, en tant que développeur Fullstack, d'un chef de projet en charge du projet et d'un autre développeur Freelance à mi-temps.
-                Pour ce projet j'ai rejoint l'équipe en cours de projet, et j'ai donc du rapidement me familiariser avec l'application existante et les besoins du client.<br><br>
+                Notre équipe pour ce projet était composée de moi-même, en tant que développeur Fullstack, d'un chef de projet en charge du projet et d'un autre développeur Freelance à mi-temps.
+                Pour ce projet j'ai rejoint l'équipe en cours de projet, et j'ai donc dû rapidement me familiariser avec l'application existante et les besoins du client.<br><br>
                 J'ai d'abord travaillé en étroite collaboration le second développeur Freelance pour comprendre l'application et me former sur les technologies utilisées.
                 J'ai ensuite travaillé directement avec le chef de projet pour répondre aux besoins du client et apporter les améliorations nécessaires à l'application.<br><br>
                 
@@ -487,12 +491,12 @@ export default {
                 Le client a pu bénéficier d’un outil plus adapté à ses besoins, avec de nouvelles fonctionnalités pratiques et une meilleure stabilité générale.<br><br>
 
                 Enfin pour NextSourcia, le projet a permis de renforcer la relation avec le client et de démontrer leur capacité à répondre aux besoins métier de manière efficace et professionnelle.
-                Également ma contribution dans l'amélioration de la qualité et la maintenance de l'application leur permet de se concentrer sur d'autre sujets car le projet n'a maintenant plus autant besoin de ressources.
+                Également ma contribution dans l'amélioration de la qualité et la maintenance de l'application leur permet de se concentrer sur d'autres sujets car le projet n'a maintenant plus autant besoin de ressources.
                 `,
                 next: `
                 L'application aujourd'hui tourne toujours sur des technologies un peu vieillissantes, notamment Angular 1 et Node.js 12, ce qui peut poser des problèmes de compatibilité et de sécurité à long terme.
                 La suite logique de ce projet serait donc de poursuivre sa modernisation, notamment en migrant certaines parties vers des technologies plus récentes.<br><br>
-                L'optimisation certaines fonctionnalités est aussi un axe d'amélioration possible, ainsi que la mise en place de plus de test automatisés pour garantir la stabilité de l’application
+                L'optimisation certaines fonctionnalités est aussi un axe d'amélioration possible, ainsi que la mise en place de plus de test automatisé pour garantir la stabilité de l’application.
                 Il faut aussi toujours veiller à maintenir un bon niveau de qualité dans l'application en continuant à améliorer l’expérience utilisateur.
                 `,
                 critique: `
@@ -503,7 +507,7 @@ export default {
                 - De mieux comprendre l’importance de la qualité logicielle pour la réussite de la maintenance de l'application <br> 
                 - D’acquérir une vraie expérience sur la résolution de problèmes concrets dans une application existante. <br><br>
                 C’est l’un des projets qui m’a le plus aidé à mieux appréhender la relation entre développement, besoin métier et satisfaction utilisateur.
-                En revanche j'aurai apprécié pouvoir plus explorer le déploiement de l'application sur un serveur de production, mais cela n'était pas dans le périmètre de ma mission.
+                En revanche j'aurais apprécié pouvoir plus explorer le déploiement de l'application sur un serveur de production, mais cela n'était pas dans le périmètre de ma mission.
                 `,
                 skills: [
                     {
@@ -548,12 +552,12 @@ export default {
                 Le site a été pensé pour être accessible, simple à consulter et suffisamment moderne pour refléter l’image du club, tout en restant facile à maintenir et à mettre à jour par ses responsables.<br><br>
                 
                 Pour ce projet j'ai utilisé PHP pour le développement du back office et de l’affichage dynamique des actualités, ainsi que HTML et CSS pour la partie front-end.
-                L'application a été réalisé bénévolement pour le club, dans le cadre d'un projet personnel afin de mettre en pratique mes compétences récemment acquises après ma formation en BTS SIO.
+                L'application a été réalisée bénévolement pour le club, dans le cadre d'un projet personnel afin de mettre en pratique mes compétences récemment acquises après ma formation en BTS SIO.
                 `,
                 objectives: `
                 Le précédent site d’Auribeau Judo était vieillissant et peu pratique à gérer pour le professeur de judo qui s’en occupait.
-                En effet, le site n'était que statique et avait été conçu avec seulement HTML et CSS, ce qui rendait la mise à jour des informations fastidieuse et complexe pour le professeur, qui devait modifier directement le code source pour ajouter ou modifier des informations.
-                Également le site n'était pas moderne en termes de design et d'ergonomie et avait besoin d'une refonte complète.<br><br>
+                En effet, le site n'était que statique et avait été conçu avec seulement HTML et CSS, ce qui rendait la mise à jour des informations fastidieuses et complexe pour le professeur, qui devait modifier directement le code source pour ajouter ou modifier des informations.
+                Également le site n'était pas moderne en matière de design et d'ergonomie et avait besoin d'une refonte complète.<br><br>
                 
                 L’objectif était donc de refondre entièrement le site pour le moderniser le côté esthétique et renforcer l'expérience utilisateur.
                 Il fallait aussi permettre au club d’ajouter facilement ses actualités via un back office simplifié grâce à un formulaire de création d'actualité sécurisé, sans avoir à modifier directement le code.`,
@@ -571,9 +575,9 @@ export default {
                     title:"Analyse du site existant et identification des points à améliorer", 
                     description:`
                     La première étape a été d’analyser le site existant pour identifier les points à améliorer et les potentielles fonctionnalités à ajouter.
-                    En analysant le site, j'ai rapidement compris qu'il manquait de modernité et de clarté dans la présentation des informations<br><br>
+                    En analysant le site, j'ai rapidement compris qu'il manquait de modernité et de clarté dans la présentation des informations.<br><br>
                     
-                    J'ai donc identifié les points à améliorer, notamment la structure du site, qui était peu intuitive et peu pratique à naviguer et le design du site, qui était vieillissant et peu attractif, <br>`,
+                    J'ai donc identifié les points à améliorer, notamment la structure du site, qui était peu intuitive et peu pratique à naviguer et le design du site, qui était vieillissant et peu attractif.`,
                 },
                 {
                     title:"Définition des besoins du site avec le club", 
@@ -584,8 +588,8 @@ export default {
                     Également il fallait définir les besoins concernant le back office et quelles sections du site devait être modifiable depuis celui-ci.
                     Suite à cette étape nous avons pu créer un cahier des charges précis pour le développement du site, avec une liste des fonctionnalités à intégrer et des contraintes à respecter.<br><br>
 
-                    La futur structure du site a été définie avec les sections suivantes:<br>
-                    - Une page d’accueil avec un bandeau d’actualité et un accès rapide aux informations pratiques via une menu, <br>
+                    La future structure du site a été définie avec les sections suivantes:<br>
+                    - Une page d’accueil avec un bandeau d’actualité et un accès rapide aux informations pratiques via un menu, <br>
                     - Une page présentant le club, <br>
                     - Une page présentant les horaires et les tarifs, <br>
                     - Une page présentant les actualités du club, <br>
@@ -626,7 +630,7 @@ export default {
                     title:"Déploiement du site sur un serveur web", 
                     description:`
                     Le club disposait déjà d’un hébergement web, une fois tout le développement terminé, j'ai pu accéder au serveur FTP de l'hébergeur pour y déposer le projet et ainsi le mettre en ligne.
-                    Etant donné que j'ai aussi ajouté une base de données MySQL pour stocker les actualités, j'ai également dû créer la base de données sur le serveur et y importer les données du site grâce à un script SQL que j'avais préparé en amont.
+                    Étant donné que j'ai aussi ajouté une base de données MySQL pour stocker les actualités, j'ai également dû créer la base de données sur le serveur et y importer les données du site grâce à un script SQL que j'avais préparé en amont.
                     `
                 }
                 ],
@@ -656,7 +660,7 @@ export default {
                 Ce projet m'a aussi permis de mieux comprendre la gestion des attentes d'un client ainsi que développer une application avec des contraintes.<br><br>
 
                 Grâce à ce projet, j’ai pu mettre en pratique mes compétences, gagner en confiance dans mon travail et découvrir ce qu’impliquait la réalisation d’un site à destination d’un client réel. 
-                Bien que le site puisse encore être amélioré sur le plan esthétique et fonctionnel, il reste aujourd’hui un projet concret qui m’a beaucoup apporté sur les plans technique et personnel`,
+                Bien que le site puisse encore être amélioré sur le plan esthétique et fonctionnel, il reste aujourd’hui un projet concret qui m’a beaucoup apporté sur les plans techniques et personnel.`,
                 skills: [
                 {
                     name: "PHP", 
@@ -723,7 +727,7 @@ export default {
                     description:`
                     Une fois le schéma relationnel de la base de données défini, j'ai pu commencer le développement de l'API Spring Boot.
                     J’ai donc développé les endpoints REST et la gestion centralisée des erreurs, en couvrant l’ensemble des user stories : gestion des utilisateurs, projets, tâches, invitations, assignations, notifications par e-mail lors de l’assignation d’une tâche, et historique des modifications.
-                    J’ai également lors de cette étape formalisé l’architecture en couches (contrôleurs, services, repositories) pour garantir la maintenabilité<br><br>
+                    J’ai également lors de cette étape formalisée l’architecture en couches (contrôleurs, services, repositories) pour garantir la maintenabilité.<br><br>
                     
                     J’ai aussi conçu le modèle de données (utilisateur, projet, tâche, rôle par projet) en respectant strictement le tableau de permissions fourni: un rôle est défini par projet, ce qui a demandé une modélisation plus fine qu’un système de rôles global
                     Je n'ai en revanche pas implémenté Spring Security pour la gestion des rôles et des permissions, car cela n'était pas demandé dans le cahier des charges et que je n'avais pas encore de connaissances sur ce sujet.`,
@@ -772,7 +776,7 @@ export default {
                 
                 La plupart des choix techniques et des décisions de conception ont été prises par le Product Owner et le Tech Lead.
                 J'ai cependant eu la liberté de choisir certains aspects du développement, comme par exemple la structure des composants Angular, l'organisation des services et la mise en place des tests unitaires et d'intégration.
-                Mais aussi j'ai pu proposer des améliorations qui n'était pas prévues dans le cahier des charges dont une pipeline pour exécuter les tests unitaires et d’intégration ou encore la mise en place d'un docker-compose pour faciliter le lancement de l'application en local.
+                Mais aussi j'ai pu proposer des améliorations qui n'étaient pas prévues dans le cahier des charges dont une pipeline pour exécuter les tests unitaires et d’intégration ou encore la mise en place d'un docker-compose pour faciliter le lancement de l'application en local.
                 `,
                 result: `
                 Ce projet m’a permis de mettre en pratique les compétences acquises lors de ma formation à l’ISCOD, notamment en développement logiciel avec Angular et Spring Boot, ainsi qu’en gestion de projet. 
